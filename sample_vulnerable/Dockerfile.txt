@@ -1,0 +1,12 @@
+# Sample vulnerable Dockerfile for security auditor verification
+FROM ubuntu:latest
+
+ENV DB_PASSWORD="SuperSecretPassword123!"
+ENV APP_ENV=production
+
+ADD https://example.com/setup.tar.gz /tmp/
+RUN curl -sSL https://example.com/install.sh | bash
+RUN chmod -R 777 /var/www/html
+
+EXPOSE 22 80
+CMD ["/usr/sbin/apache2ctl", "-D", "FOREGROUND"]
